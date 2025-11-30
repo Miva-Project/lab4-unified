@@ -1,0 +1,42 @@
+@startuml
+!theme plain
+
+package "API Layer" {
+  [Student Routes] as StudentRoutes
+  [Inventory Routes] as InventoryRoutes
+}
+
+package "Controller Layer" {
+  [Student Controller] as StudentController
+  [Inventory Controller] as InventoryController
+}
+
+package "Service Layer" {
+  [Student Service] as StudentService
+  [Inventory Service] as InventoryService
+  [Database Service] as DatabaseService
+}
+
+package "Model Layer" {
+  [Student Model] as StudentModel
+  [InventoryItem Model] as InventoryModel
+}
+
+database "SQLite Database" as DB {
+  [students table] as StudentsTable
+  [inventory table] as InventoryTable
+}
+
+StudentRoutes --> StudentController
+InventoryRoutes --> InventoryController
+StudentController --> StudentService
+InventoryController --> InventoryService
+StudentService --> StudentModel
+InventoryService --> InventoryModel
+StudentService --> DatabaseService
+InventoryService --> DatabaseService
+DatabaseService --> StudentsTable
+DatabaseService --> InventoryTable
+
+@enduml
+

@@ -1,0 +1,62 @@
+@startuml
+!theme plain
+
+class Student {
+  - name: str
+  - score: float
+  + __init__(name: str, score: float)
+}
+
+class InventoryItem {
+  - item_name: str
+  - quantity: int
+  - price: float
+  + __init__(item_name: str, quantity: int, price: float)
+}
+
+class StudentController {
+  + calculate_highest_score(students: List[Student]) -> float
+  + calculate_lowest_score(students: List[Student]) -> float
+  + calculate_average_score(students: List[Student]) -> float
+  + calculate_median_score(students: List[Student]) -> float
+}
+
+class InventoryController {
+  + calculate_item_value(item: InventoryItem) -> float
+  + calculate_total_stock_value(items: List[InventoryItem]) -> float
+  + find_highest_stock_item(items: List[InventoryItem]) -> InventoryItem
+  + find_lowest_stock_item(items: List[InventoryItem]) -> InventoryItem
+}
+
+class StudentService {
+  + create_student(name: str, score: float) -> Student
+  + get_student(id: int) -> Student
+  + get_all_students() -> List[Student]
+  + update_student(id: int, name: str, score: float) -> Student
+  + delete_student(id: int) -> bool
+}
+
+class InventoryService {
+  + create_item(item_name: str, quantity: int, price: float) -> InventoryItem
+  + get_item(id: int) -> InventoryItem
+  + get_all_items() -> List[InventoryItem]
+  + update_item(id: int, item_name: str, quantity: int, price: float) -> InventoryItem
+  + delete_item(id: int) -> bool
+}
+
+class Database {
+  - connection: sqlite3.Connection
+  + get_connection() -> sqlite3.Connection
+  + initialize_tables()
+  + close_connection()
+}
+
+StudentController --> Student : uses
+InventoryController --> InventoryItem : uses
+StudentService --> Student : manages
+StudentService --> Database : uses
+InventoryService --> InventoryItem : manages
+InventoryService --> Database : uses
+
+@enduml
+

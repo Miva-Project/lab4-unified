@@ -1,0 +1,33 @@
+@startuml
+!theme plain
+
+actor User
+participant "FastAPI Route" as Route
+participant "Student Controller" as Controller
+participant "Student Service" as Service
+participant "Database" as DB
+
+User -> Route: POST /api/students
+activate Route
+Route -> Controller: create_student(name, score)
+activate Controller
+Controller -> Service: create_student(name, score)
+activate Service
+Service -> Service: validate_data()
+Service -> DB: INSERT INTO students
+activate DB
+DB --> Service: student_id
+deactivate DB
+Service -> DB: SELECT * FROM students WHERE id=?
+activate DB
+DB --> Service: student_data
+deactivate DB
+Service --> Controller: Student object
+deactivate Service
+Controller --> Route: Student object
+deactivate Controller
+Route --> User: 201 Created + Student JSON
+deactivate Route
+
+@enduml
+
